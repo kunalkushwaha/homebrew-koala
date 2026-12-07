@@ -37,7 +37,11 @@ VM. The same `koala` commands, VM specs and policies work on both hosts.
 This repository holds Koala's
 [releases](https://github.com/kunalkushwaha/homebrew-koala/releases), its
 Homebrew formula and its [user guide](docs/README.md). Each release holds the
-Mac and the Linux files. Koala's source code is not public yet.
+Mac and the Linux files.
+
+**Source code:** <https://github.com/kunalkushwaha/koala>. Report bugs and
+requests there as issues. To report a security problem privately, see its
+[security policy](https://github.com/kunalkushwaha/koala/security/policy).
 
 ## Platforms
 

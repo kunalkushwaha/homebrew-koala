@@ -14,7 +14,7 @@ export default defineConfig({
 			logo: { src: './src/assets/koala.svg' },
 			favicon: '/favicon.svg',
 			social: [
-				{ icon: 'github', label: 'Koala on GitHub', href: 'https://github.com/kunalkushwaha/homebrew-koala' },
+				{ icon: 'github', label: 'Koala on GitHub', href: 'https://github.com/kunalkushwaha/koala' },
 			],
 			head: [
 				{ tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
