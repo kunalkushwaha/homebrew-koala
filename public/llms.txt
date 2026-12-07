@@ -2,6 +2,8 @@
 
 > Koala runs AI agents and other Linux workloads, each in its own lightweight VM, on a Mac (Apple silicon) or a Linux machine (KVM). A VM gets only the access the user grants: host folders, network reach, secrets, published ports. With the broker, an agent's API keys stay on the host and never enter its VM. The CLI is `koala`; `koala COMMAND --help` is authoritative.
 
+- [Source code](https://github.com/kunalkushwaha/koala): Koala's repository (Swift and Go), its issues and its [security policy](https://github.com/kunalkushwaha/koala/security/policy).
+
 ## For AI assistants
 
 - [The Koala skill](https://github.com/kunalkushwaha/homebrew-koala/blob/main/skills/koala/SKILL.md): when to use Koala, the mental model, the core commands and the rules to follow (keys through the broker, least access, show the plan, ask before widening access or deleting).
