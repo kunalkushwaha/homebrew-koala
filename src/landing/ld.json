@@ -1,0 +1,16 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Koala",
+  "url": "https://koala.zorvumi.dev/",
+  "description": "Runs AI agents and Linux workloads in their own VMs on Apple silicon Macs and x86-64 Linux with KVM. Each VM has its own kernel, disk and network; API keys stay on the host and are added by a broker only to requests a policy allows.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS 26+ (Apple silicon), Ubuntu 24.04 (x86-64, KVM)",
+  "softwareVersion": "0.1.0-rc.4",
+  "downloadUrl": "https://github.com/kunalkushwaha/homebrew-koala/releases",
+  "installUrl": "https://kunalkushwaha.github.io/homebrew-koala/guide/getting-started/",
+  "softwareHelp": "https://kunalkushwaha.github.io/homebrew-koala/guide/",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Kunal Kushwaha", "url": "https://zorvumi.dev/" },
+  "isPartOf": { "@type": "WebSite", "name": "Zorvumi", "url": "https://zorvumi.dev/" }
+}

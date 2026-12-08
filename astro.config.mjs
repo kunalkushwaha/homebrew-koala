@@ -11,7 +11,6 @@ export default defineConfig({
 		starlight({
 			title: 'Koala',
 			description: 'Run AI agents and other Linux workloads, each in its own lightweight virtual machine, on your Mac or on a Linux machine.',
-			logo: { src: './src/assets/koala.svg' },
 			favicon: '/favicon.svg',
 			social: [
 				{ icon: 'github', label: 'Koala on GitHub', href: 'https://github.com/kunalkushwaha/koala' },
@@ -23,7 +22,7 @@ export default defineConfig({
 					tag: 'link',
 					attrs: {
 						rel: 'stylesheet',
-						href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap',
+						href: 'https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap',
 					},
 				},
 			],
@@ -32,14 +31,15 @@ export default defineConfig({
 				themes: ['github-dark-default', 'github-light-default'],
 				styleOverrides: {
 					borderRadius: '10px',
-					codeFontFamily: "'JetBrains Mono', ui-monospace, monospace",
-					uiFontFamily: "'Inter', system-ui, sans-serif",
+					codeFontFamily: "'Geist Mono', ui-monospace, monospace",
+					uiFontFamily: "'Geist', system-ui, sans-serif",
 					codeFontSize: '0.85rem',
 					frames: { shadowColor: 'transparent' },
 				},
 			},
 			components: {
-				Hero: './src/components/Hero.astro',
+				SiteTitle: './src/components/SiteTitle.astro',
+				SocialIcons: './src/components/SocialIcons.astro',
 				Footer: './src/components/Footer.astro',
 			},
 			sidebar: [
