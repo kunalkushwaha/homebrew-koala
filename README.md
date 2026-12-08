@@ -181,9 +181,12 @@ By default, a VM gets:
 - **Published ports on `127.0.0.1` only**, unless you ask for the LAN.
 
 Koala treats everything inside a VM as untrusted, and trusts you, the
-logged-in user. On a Mac, VMs stop when you log out; on Linux, they keep
-running with lingering on. Nothing starts by itself after a restart. See
-[limits](docs/limits.md) for the details.
+logged-in user. Nothing starts by itself after a restart. On Linux, VMs
+keep running after you log out only with lingering on. On a Mac, logging
+out stops Koala's manager, but running VMs keep running, without network,
+until `koala system start` takes them over again; stop your VMs before you
+log out if you don't want that. See [limits](docs/limits.md) for the
+details.
 
 ## Upgrade
 
