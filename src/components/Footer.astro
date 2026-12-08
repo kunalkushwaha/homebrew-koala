@@ -1,0 +1,45 @@
+---
+// Starlight's footer, followed by the project's links on every page:
+// the source repository, releases, issues, the security policy and the licence.
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const links = [
+	{ text: 'Source code', href: 'https://github.com/kunalkushwaha/koala' },
+	{ text: 'Releases', href: 'https://github.com/kunalkushwaha/homebrew-koala/releases' },
+	{ text: 'Report a bug', href: 'https://github.com/kunalkushwaha/koala/issues/new/choose' },
+	{ text: 'Security policy', href: 'https://github.com/kunalkushwaha/koala/security/policy' },
+	{ text: 'Apache-2.0 licence', href: 'https://github.com/kunalkushwaha/koala/blob/main/LICENSE' },
+];
+---
+
+<Default />
+<nav class="koala-footer" aria-label="Project links">
+	<span class="name">Koala is open source.</span>
+	{links.map(({ text, href }) => <a href={href}>{text}</a>)}
+</nav>
+
+<style>
+	.koala-footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem 1.25rem;
+		margin-top: 2.5rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--sl-color-hairline);
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.koala-footer .name {
+		font-weight: 600;
+		color: var(--sl-color-gray-2);
+	}
+	.koala-footer a {
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+	}
+	.koala-footer a:hover {
+		color: var(--sl-color-accent-high);
+		text-decoration: underline;
+	}
+</style>

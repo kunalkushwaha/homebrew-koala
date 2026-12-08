@@ -13,6 +13,10 @@ hero:
     - text: How it works
       link: /how-it-works/
       variant: secondary
+    - text: Source on GitHub
+      link: https://github.com/kunalkushwaha/koala
+      icon: github
+      variant: minimal
 ---
 
 import { Card, CardGrid, Tabs, TabItem, Aside, LinkCard } from '@astrojs/starlight/components';
@@ -207,7 +211,8 @@ See [VM templates for agents](guide/templates/), and the examples:
   upgrade from the previous release with a VM running, and a clean install
   on each platform.
 
-More in the [README](https://github.com/kunalkushwaha/homebrew-koala#how-koala-is-tested).
+More in the [README](https://github.com/kunalkushwaha/koala#how-koala-is-tested), with links to each
+test's record in the source repository.
 
 <p class="koala-eyebrow">05 · Defaults</p>
 
@@ -225,8 +230,11 @@ More in the [README](https://github.com/kunalkushwaha/homebrew-koala#how-koala-i
 | Published ports | None | On `127.0.0.1`, or on the LAN when you ask |
 
 Koala treats everything inside a VM as untrusted, and trusts you, the
-logged-in user. On a Mac, VMs stop when you log out; on Linux, they keep
-running with lingering on. Nothing starts by itself after a restart.
+logged-in user. Nothing starts by itself after a restart. On Linux, VMs keep
+running after you log out only with lingering on. On a Mac, logging out stops
+Koala's manager, but running VMs keep running, without network, until
+`koala system start` takes them over again; stop your VMs before you log out
+if you don't want that.
 
 <Aside type="note" title="Release candidate">
 The latest release, 0.1.0-rc.4, is the fourth release candidate for Koala 0.1.0.

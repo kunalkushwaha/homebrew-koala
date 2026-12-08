@@ -40,6 +40,7 @@ export default defineConfig({
 			},
 			components: {
 				Hero: './src/components/Hero.astro',
+				Footer: './src/components/Footer.astro',
 			},
 			sidebar: [
 				{ label: 'Get started', items: [
