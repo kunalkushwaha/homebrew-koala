@@ -7,62 +7,57 @@
 
 /* ---------- Tokens: dark (Starlight's default scheme) ---------- */
 :root {
-	--sl-font: 'Inter', system-ui, sans-serif;
-	--sl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	--sl-font: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--sl-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	--koala-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
 
-	--sl-color-white: hsl(150, 20%, 97%);
-	--sl-color-gray-1: hsl(155, 14%, 88%);
-	--sl-color-gray-2: hsl(155, 8%, 74%);
-	--sl-color-gray-3: hsl(158, 6%, 55%);
-	--sl-color-gray-4: hsl(160, 7%, 34%);
-	--sl-color-gray-5: hsl(162, 10%, 20%);
-	--sl-color-gray-6: hsl(165, 14%, 11%);
-	--sl-color-black: hsl(165, 18%, 7%);
+	--sl-color-white: #ebe8e1;
+	--sl-color-gray-1: #d9d5cb;
+	--sl-color-gray-2: #bdb9ae;
+	--sl-color-gray-3: #85827a;
+	--sl-color-gray-4: #55534d;
+	--sl-color-gray-5: #2a2925;
+	--sl-color-gray-6: #161613;
+	--sl-color-black: #0e0e0c;
 
-	--sl-color-accent-low: hsl(160, 45%, 14%);
-	--sl-color-accent: hsl(158, 62%, 48%);
-	--sl-color-accent-high: hsl(152, 70%, 78%);
+	--sl-color-accent-low: #3a1a10;
+	--sl-color-accent: #e0623a;
+	--sl-color-accent-high: #f2a487;
 
-	--koala-grid: hsla(158, 40%, 60%, 0.07);
-	--koala-glow: hsla(158, 70%, 45%, 0.18);
-	--koala-term-bg: hsl(165, 20%, 5%);
-	--koala-term-bar: hsl(165, 14%, 10%);
-	--koala-term-text: hsl(150, 15%, 86%);
-	--koala-term-dim: hsl(158, 8%, 52%);
-	--koala-term-prompt: hsl(158, 62%, 55%);
+	--koala-grid: rgba(235, 232, 225, 0.05);
 
 	--sl-content-width: 48rem;
 	--sl-line-height: 1.7;
 }
 
-/* ---------- Tokens: light ---------- */
+/* ---------- Tokens: light (the landing page's paper and ink) ---------- */
 :root[data-theme='light'] {
-	--sl-color-white: hsl(165, 25%, 8%);
-	--sl-color-gray-1: hsl(165, 16%, 16%);
-	--sl-color-gray-2: hsl(165, 10%, 26%);
-	--sl-color-gray-3: hsl(162, 6%, 42%);
-	--sl-color-gray-4: hsl(160, 6%, 62%);
-	--sl-color-gray-5: hsl(155, 12%, 84%);
-	--sl-color-gray-6: hsl(150, 18%, 94%);
-	--sl-color-gray-7: hsl(150, 20%, 97%);
-	--sl-color-black: hsl(0, 0%, 100%);
+	--sl-color-white: #161613;
+	--sl-color-gray-1: #2a2925;
+	--sl-color-gray-2: #45443f;
+	--sl-color-gray-3: #7c7a72;
+	--sl-color-gray-4: #b9b4a8;
+	--sl-color-gray-5: #d8d4ca;
+	--sl-color-gray-6: #ebe8e1;
+	--sl-color-gray-7: #f0ede7;
+	--sl-color-black: #f3f1ec;
 
-	--sl-color-accent-low: hsl(152, 55%, 90%);
-	--sl-color-accent: hsl(160, 75%, 28%);
-	--sl-color-accent-high: hsl(162, 80%, 18%);
+	--sl-color-accent-low: #f4dccf;
+	--sl-color-accent: #c8431a;
+	--sl-color-accent-high: #8a2c0f;
 
-	--koala-grid: hsla(160, 30%, 30%, 0.07);
-	--koala-glow: hsla(158, 70%, 45%, 0.14);
-	/* The hero terminal stays dark in both schemes, like a real one. */
+	--koala-grid: rgba(22, 22, 19, 0.05);
 }
 
 /* ---------- Chrome ---------- */
 .site-title {
-	font-family: var(--__sl-font-mono);
-	font-weight: 600;
-	letter-spacing: -0.02em;
+	font-family: var(--koala-serif);
+	font-weight: 400;
+	font-size: 1.4rem;
+	letter-spacing: -0.01em;
+	color: var(--sl-color-white);
 }
-.site-title img { height: 1.8rem; width: auto; }
+.site-title img { height: 1.6rem; width: auto; }
 
 header.header {
 	backdrop-filter: saturate(140%) blur(8px);
@@ -71,15 +66,18 @@ header.header {
 
 /* Sidebar group labels read like terminal section headers. */
 .sidebar-content .top-level > li > details > summary .group-label > .large {
-	font-family: var(--__sl-font-mono);
+	font-family: var(--__sl-font);
 	font-size: var(--sl-text-2xs);
-	font-weight: 600;
+	font-weight: 500;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	color: var(--sl-color-gray-3);
 }
-.sidebar-content a[aria-current='page'] {
-	font-weight: 600;
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover {
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-white);
+	font-weight: 500;
 	box-shadow: inset 2px 0 0 var(--sl-color-accent);
 	border-radius: 0 0.25rem 0.25rem 0;
 }
@@ -87,11 +85,13 @@ header.header {
 /* ---------- Content ---------- */
 .sl-markdown-content h1,
 .sl-markdown-content h2,
-.sl-markdown-content h3,
 h1#_top {
-	letter-spacing: -0.025em;
-	font-weight: 650;
+	font-family: var(--koala-serif);
+	font-weight: 400;
+	letter-spacing: -0.02em;
 }
+h1#_top { font-weight: 300; font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1.08; }
+.sl-markdown-content h3 { letter-spacing: -0.01em; font-weight: 600; }
 .sl-markdown-content h2 {
 	padding-top: 1.25rem;
 	border-top: 1px solid var(--sl-color-hairline);
@@ -113,8 +113,12 @@ h1#_top {
 	border-radius: 0.6rem;
 	overflow: hidden;
 }
+/* On a phone a wide table scrolls in its own box, not the whole page. */
+@media (max-width: 50rem) {
+	.sl-markdown-content table { display: block; overflow-x: auto; }
+}
 .sl-markdown-content th {
-	font-family: var(--__sl-font-mono);
+	font-family: var(--__sl-font);
 	font-size: var(--sl-text-2xs);
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
@@ -178,49 +182,11 @@ h1#_top {
 .koala-diagram .arrow.ok { fill: var(--sl-color-accent); }
 .koala-diagram .arrow.deny { fill: var(--sl-color-red); }
 
-/* ---------- Splash page ---------- */
-[data-has-hero] .main-frame {
-	background:
-		radial-gradient(60rem 30rem at 85% -10%, var(--koala-glow), transparent 70%),
-		radial-gradient(var(--koala-grid) 1px, transparent 1px) 0 0 / 22px 22px;
-}
-[data-has-hero] .sl-markdown-content h2 {
-	border-top: 0;
-	font-size: var(--sl-text-2xl);
-}
-.koala-eyebrow {
-	font-family: var(--__sl-font-mono);
-	font-size: var(--sl-text-2xs);
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--sl-color-accent-high);
-}
-
-.koala-hero h1 .accent {
-	background: linear-gradient(100deg, var(--sl-color-accent-high), var(--sl-color-accent));
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
-}
-
-/* Numbered eyebrow sits right on top of its section heading. */
-.sl-markdown-content .koala-eyebrow { margin-top: 3.5rem; margin-bottom: 0; }
-.sl-markdown-content .koala-eyebrow + * { margin-top: 0.35rem !important; }
-.sl-markdown-content .koala-eyebrow + * h2 { padding-top: 0; }
-
-/* The explainer video on the home page: 16:9, as wide as the text column. */
-.koala-video {
-	position: relative;
-	width: 100%;
-	aspect-ratio: 16 / 9;
-	border-radius: 10px;
-	overflow: hidden;
-	background: var(--sl-color-black);
-}
-.koala-video iframe {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
+/* A command in a serif heading: smaller, without the code box. */
+.sl-markdown-content :is(h2, h3) code {
+	font-size: 0.72em;
+	background: none;
 	border: 0;
+	padding: 0;
+	color: var(--sl-color-gray-2);
 }

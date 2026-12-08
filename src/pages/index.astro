@@ -1,0 +1,49 @@
+---
+// The landing page, shared with koala.zorvumi.dev (the home). Starlight serves
+// the docs (/guide/, /how-it-works/, …); this page is outside it.
+// - src/landing/body.html is the page's body. Site-relative links in it
+//   ("/guide/", "/landing/img/…") get this build's base, so the same file works
+//   at / (koala.zorvumi.dev) and at /homebrew-koala/ (GitHub Pages).
+// - public/landing/ holds its stylesheet, script and images, unchanged from the
+//   zorvumi site, so both sites can share them.
+import body from '../landing/body.html?raw';
+import ld from '../landing/ld.json?raw';
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+const html = body.replace(/(href|src)="\/(?!\/)/g, `$1="${base}`);
+const title = 'Koala — AI agents and Linux workloads, one VM each';
+const description = 'Koala runs AI agents, and the jobs, services and development environments around them, in Linux VMs on Apple silicon Macs and x86-64 Linux with KVM. Each VM has its own kernel, disk and network, and API keys never enter it.';
+const home = 'https://koala.zorvumi.dev/';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0c" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content={title}>
+<meta property="og:description" content="Each agent gets its own Linux VM: its own kernel, disk and network, deny-by-default access, and API keys that stay on your computer.">
+<meta property="og:url" content={home}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Koala">
+<meta property="og:image" content={`${home}assets/og.png`}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href={home}>
+<link rel="icon" href={`${base}landing/favicon.svg`} type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href={`${base}landing/koala.css`}>
+<link rel="stylesheet" href={`${base}landing/site.css`}>
+<script type="application/ld+json" set:html={ld} />
+</head>
+<body>
+<Fragment set:html={html} />
+<script is:inline src={`${base}landing/koala.js`} defer></script>
+</body>
+</html>

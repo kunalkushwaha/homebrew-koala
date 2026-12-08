@@ -1,0 +1,24 @@
+/* Additions to the shared landing stylesheet (koala.css stays as on koala.zorvumi.dev). */
+.term pre .k { color: var(--signal); }
+
+.why .lede { max-width: 52ch; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--text); }
+.compare__col { padding: 28px 32px 32px 0; }
+.compare__col--koala { padding-left: 32px; border-left: 1px solid var(--rule); }
+.compare__title { font: 400 24px/1.2 var(--serif); letter-spacing: -0.015em; margin-bottom: 18px; color: var(--muted); }
+.compare__col--koala .compare__title { color: var(--text); }
+.compare li { position: relative; padding: 13px 0 13px 30px; border-bottom: 1px solid var(--rule); color: var(--soft); font-size: 15px; line-height: 1.55; }
+.compare li::before { position: absolute; left: 0; top: 13px; font: 500 14px/1.55 var(--mono); }
+.compare__col:not(.compare__col--koala) li::before { content: "✕"; color: var(--muted); }
+.compare__col--koala li { color: var(--text); }
+.compare__col--koala li::before { content: "✓"; color: var(--signal); }
+@media (max-width: 760px) {
+  .compare { grid-template-columns: 1fr; }
+  .compare__col, .compare__col--koala { padding: 24px 0 8px; border-left: 0; }
+  .compare__col--koala { border-top: 1px solid var(--rule); }
+}
+
+/* The install command overflowed its box by a few pixels at some widths, which
+   showed a scrollbar over it where scrollbars are always visible. */
+.install code { overflow: visible; }
+@media (min-width: 761px) and (max-width: 1100px) { .install code { font-size: 13px; } }
