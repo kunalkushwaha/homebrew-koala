@@ -1,6 +1,6 @@
 # Koala recipes
 
-Each recipe is a complete task. The commands are for 0.1.0-rc.4; check
+Each recipe is a complete task. The commands are for 0.1.0-rc.5; check
 `koala COMMAND --help` on newer releases. Replace `IMAGE`, `VM` and the like
 with the user's values, and show the user the plan `koala create` prints
 before going on.
